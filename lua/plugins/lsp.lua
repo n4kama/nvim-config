@@ -19,7 +19,7 @@ return {
     -- Only Mason-compatible servers should be added here.
     -- For servers absent from Mason but compatible with nvim-lspconfig,
     -- add the after Mason's setup.
-    local mason_servers = { "lua_ls" }
+    local mason_servers = { "lua_ls", "marksman" }
 
     -- Ensure Mason installs the servers above
     require("mason").setup()
