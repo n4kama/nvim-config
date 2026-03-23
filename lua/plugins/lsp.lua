@@ -70,10 +70,26 @@ return {
         { name = "path" },
       },
       mapping = cmp.mapping.preset.insert({
-        ["<C-m>"] = cmp.mapping.complete(),
-        ['<C-p>'] = cmp.mapping.select_prev_item(),
-        ['<C-n>'] = cmp.mapping.select_next_item(),
-        ["<CR>"] = cmp.mapping.confirm({ select = false }),
+				['<C-p>'] = cmp.mapping.select_prev_item(),
+				['<C-n>'] = cmp.mapping.select_next_item(), -- Changed <C-m> to <C-n> (Standard), but feel free to revert
+				["<CR>"] = cmp.mapping.confirm({ select = false }),
+
+				-- Add the Supertab mappings
+				["<Tab>"] = cmp.mapping(function(fallback)
+					if cmp.visible() then
+						cmp.select_next_item()
+					else
+						fallback() -- Inserts a real tab if no menu is open and no word is typed
+					end
+				end, { "i", "s" }),
+
+				["<S-Tab>"] = cmp.mapping(function(fallback)
+					if cmp.visible() then
+						cmp.select_prev_item()
+					else
+						fallback()
+					end
+				end, { "i", "s" }),
       }),
     })
   end,
