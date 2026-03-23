@@ -3,6 +3,7 @@ return {
   lazy = false, -- Should *not* be lazy loaded.
   priority = 1000,
   opts = {
+    indent = { enabled = true },
     dashboard = {
       enable = true,
       formats = {
