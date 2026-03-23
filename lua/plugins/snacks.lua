@@ -4,9 +4,23 @@ return {
   priority = 1000,
   opts = {
     dashboard = {
-      -- your dashboard configuration comes here
-      -- or leave it empty to use the default settings
-      -- refer to the configuration section below
+      enable = true,
+      formats = {
+        key = function (item)
+          return { { "[", hl = "special" }, { item.key, hl = "key" }, { "]", hl = "special" } }
+        end,
+      },
+      sections = {
+        { section = "terminal", cmd = "echo 'Hello World!' | cowsay", hl = "header", padding = 1, indent = 8 },
+        { title = "Recent Files (global)", padding = 1 },
+        { section = "recent_files", limit = 8, padding = 1 },
+        { title = "Recent Files", file = vim.fn.fnamemodify(".", ":~"), padding = 1 },
+        { section = "recent_files", cwd = true, limit = 8, padding = 1 },
+        { title = "Projects", padding = 1 },
+        { section = "projects", padding = 1 },
+        { title = "Bookmarks", padding = 1 },
+        { section = "keys" },
+      },
     }
   }
 }
