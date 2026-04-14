@@ -1,5 +1,8 @@
 -- LazyVim being disabled. There is no hidden/preconfigured options.
 
+-- Disable neovim's default markdown styling
+vim.g.markdown_recommended_style = 0
+
 -- Enable numbers
 vim.opt.number = true
 vim.opt.relativenumber = true
