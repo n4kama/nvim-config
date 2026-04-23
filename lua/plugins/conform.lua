@@ -6,6 +6,7 @@ return {
 		formatters_by_ft = {
 			lua = { "stylua" },
 			markdown = { "prettierd", "prettier", stop_after_first = true },
+			python = { "ruff" },
 			nix = { "alejandra", "nixfmt", stop_after_first = true },
 		},
 		format_on_save = {
