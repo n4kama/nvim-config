@@ -28,7 +28,7 @@ vim.opt.clipboard = "unnamedplus"
 vim.opt.laststatus = 2
 
 -- Set scrolloff
-vim.opt.scrolloff = 8
+vim.opt.scrolloff = 25
 
 -- Enable sign column
 vim.opt.signcolumn = "yes"
