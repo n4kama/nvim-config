@@ -77,3 +77,23 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 --     end)
 --   end,
 -- })
+
+-- gX: open the URL under the cursor in a Helium private window.
+vim.keymap.set({ "n", "x" }, "gX", function()
+	local line = vim.api.nvim_get_current_line()
+	local col = vim.api.nvim_win_get_cursor(0)[2] + 1
+	-- URL under the cursor, else first URL on the line (handles [text](url))
+	local url
+	for s, u, e in line:gmatch("()(https?://[^%s)]+)()") do
+		if col >= s and col < e then
+			url = u
+			break
+		end
+	end
+	url = url or line:match("https?://[^%s)]+")
+	if not url then
+		vim.notify("No URL under cursor", vim.log.levels.WARN)
+		return
+	end
+	vim.system({ "/Applications/Helium.app/Contents/MacOS/Helium", "--incognito", url }, { detach = true })
+end, { desc = "Open link in a private (Helium) window/tab" })
