@@ -32,6 +32,7 @@ return {
 		-- and that they're compatible with nvim-lspconfig.
 		local servers = vim.list_extend({}, mason_servers)
 		table.insert(servers, "nixd")
+		table.insert(servers, "rust_analyzer")
 
 		-- Configure keymaps
 		local on_attach = function(_, bufnr)

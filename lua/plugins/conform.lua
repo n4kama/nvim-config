@@ -8,6 +8,7 @@ return {
 			markdown = { "prettierd", "prettier", stop_after_first = true },
 			python = { "ruff" },
 			nix = { "alejandra", "nixfmt", stop_after_first = true },
+			rust = { "rustfmt" },
 		},
 		format_on_save = {
 			timeout_ms = 500,

@@ -30,6 +30,7 @@ return {
 			"markdown_inline",
 			"nix",
 			"python",
+			"rust",
 			"terraform",
 			"toml",
 			"vim",
