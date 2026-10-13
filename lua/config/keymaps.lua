@@ -4,8 +4,8 @@
 -- Always prefer built-in keymaps if possible
 -- This approach allows a better understanding of neovim
 
--- Window navigation handled by vim-tmux-navigator plugin
--- See plugins/tmux-navigator.lua
+-- Window navigation (nvim splits, tmux and herdr panes) handled by
+-- plugins/tmux-navigator.lua
 
 -- Plugin keymaps are defined in their respective configuration files
 -- See plugins/ for more details
