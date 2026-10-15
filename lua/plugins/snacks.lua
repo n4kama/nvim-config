@@ -19,7 +19,12 @@ return {
   end,
   opts = {
     explorer = { enabled = true },
-    picker = { enabled = true },
+    picker = {
+      enabled = true,
+      sources = {
+        explorer = { hidden = true },
+      },
+    },
     indent = { enabled = true },
     dashboard = {
       enable = true,
