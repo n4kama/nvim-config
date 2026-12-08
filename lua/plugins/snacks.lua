@@ -5,18 +5,6 @@ return {
   keys = {
     { "<leader>e", function() Snacks.explorer() end, desc = "File Explorer" },
   },
-  init = function()
-    -- Open the explorer on the left at startup (dashboard case), unfocused.
-    vim.api.nvim_create_autocmd("VimEnter", {
-      callback = function()
-        if vim.fn.argc() == 0 then
-          vim.schedule(function()
-            Snacks.explorer({ focus = false })
-          end)
-        end
-      end,
-    })
-  end,
   opts = {
     explorer = { enabled = true },
     picker = {
