@@ -33,7 +33,14 @@ return {
 		{ "<leader>sk", "<cmd>Telescope keymaps<cr>", desc = "Search keymaps" },
 		{ "<leader>sm", "<cmd>Telescope man_pages<cr>", desc = "Search Man Pages" },
 		{ "<leader>so", "<cmd>Telescope vim_options<cr>", desc = "Search options" },
-		{ "<leader>ss", "<cmd>Telescope live_grep<cr>", desc = "Search string (ripgrep)", mode = "n" },
+		{
+			"<leader>ss",
+			function()
+				require("telescope.builtin").live_grep({ hidden = true, glob_pattern = "!.git" })
+			end,
+			desc = "Search string (ripgrep)",
+			mode = "n",
+		},
 		{ "<leader>sS", "<cmd>Telescope current_buffer_fuzzy_find<cr>", desc = "Search string in buffer", mode = "n" },
 	},
 }
