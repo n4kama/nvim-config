@@ -10,7 +10,7 @@ return {
     picker = {
       enabled = true,
       sources = {
-        explorer = { hidden = true, jump = { close = true } },
+        explorer = { hidden = true, ignored = true, jump = { close = true } },
       },
     },
     indent = { enabled = true },
