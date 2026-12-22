@@ -7,6 +7,7 @@ return {
 		spec = {
 			{ "<leader>f", group = "file", icon = " " },
 			{ "<leader>g", group = "git", icon = " " },
+			{ "<leader>o", group = "OpenCode", icon = " ", mode = { "n", "x" } },
 			{ "<leader>s", group = "search/surround", icon = " " },
 		},
 	},
